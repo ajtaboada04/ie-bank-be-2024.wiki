@@ -1,390 +1,375 @@
 # ie-bank-be-2024 Design Document
 
-## 1. Introduction
+## Overview
 
-### Product Description:
-The 'ie-bank' project is a backend service designed for banking operations like managing user accounts and handling transactions. It’s built using Flask and SQLAlchemy, and it’s set up to be scalable and reliable for a real-world banking system.
+IE Bank is an online platform designed to facilitate bank account management, prioritizing user-friendly interactions and efficient data processing. The IT team has been assigned the responsibility of upgrading the existing system by introducing new functionalities, enhancing testing coverage, and refining the development workflow. These improvements aim to resolve the current system’s limitations while preparing it for future scalability and regulatory compliance.
 
-### Why we’re building this:
-We’re developing this to create a secure, efficient backend that handles everyday banking needs like user account management, transactions, and account balances. The goal is to make sure it’s reliable, scalable, and secure while keeping everything simple for both users and admins.
+### Reasons for System Upgrades:
 
-### Key Features:
-- Integration with PostgreSQL for reliable data handling.
-- RESTful API that works well with a Vue.js frontend.
-- Cloud-friendly with scalable infrastructure (we’re using Azure).
+- The web application currently lacks a home page.
+- There is no functionality to capture and submit a 'country' field during the bank account creation process.
+- The backend API is lacking sufficient unit and functional tests.
+- There is no established branch-based workflow for ensuring code integrity and collaboration.
+- Monitoring features for tracking performance and errors are absent.
+- There is no dedicated User Acceptance Testing (UAT) environment available for pre-production evaluations.
 
-### What we’re aiming for:
-We want to provide a solid backend that supports typical banking functions like account management. The idea is to build something secure, scalable, and easy to maintain using modern cloud services.
+### Planned Key Features:
+
+1. **Home Page Development**:  
+   A home page will be implemented to act as a central entry point, enhancing navigation and providing direct links to other areas of the application.
+
+2. **Inclusion of Country Field in Account Creation**:  
+   The system will allow users to input a 'country' field when creating bank accounts, enabling them to save and submit this information effectively.
+
+3. **Comprehensive Unit and Functional Testing**:  
+   The backend API will be fortified with extensive unit and functional tests to ensure reliable operations and validate all HTTP methods, guaranteeing that both new and existing functionalities are adequately tested.
+
+4. **Adoption of GitHub Flow for Branch Management**:  
+   A GitHub Flow approach will be instituted to create a branch-based workflow, mandating that code undergoes review and testing before being merged into the main branch. This will foster collaboration, minimize errors, and uphold code quality.
+
+5. **Application Performance Monitoring with Azure Application Insights**:  
+   The integration of Azure Application Insights will facilitate monitoring of application performance and error tracking, which will enable quicker issue resolution and optimization of the system.
+
+6. **Establishment of a UAT Environment**:  
+   A separate UAT environment will be set up, allowing business analysts to test the application under realistic conditions before it goes live.
+
+These updates will enhance the functionality and reliability of the IE Bank account management system, ensuring it meets both current and future demands while delivering an improved user experience and more efficient development process.
+
+## Assumptions and Constraints
+
+### Assumptions
+
+- **Stability of Current Infrastructure**:  
+  It is assumed that the existing infrastructure at IE Bank Corp., particularly the current bank account management system, will remain stable and operational throughout the development phase. Significant issues with the existing codebase may hinder progress and require additional time for resolution.
+
+- **Compatibility of Platforms**:  
+  The project assumes that the hardware and software platforms used for both development and deployment (such as Azure services, GitHub, and the development environment) will remain compatible and accessible. Any changes in technology or updates may affect the development timeline.
+
+- **Availability of Personnel**:  
+  The project assumes that essential developers, business analysts, and IT personnel will be available throughout the project duration and possess the necessary technical skills to develop, test, and deploy the system effectively.
+
+- **Access to Required Equipment**:  
+  It is assumed that all specific equipment, such as testing environments, development machines, and monitoring tools (e.g., Azure Application Insights), will be accessible when needed. Delays in obtaining these resources could affect project progress.
+
+- **Financial Resources for Cloud Services**:  
+  The project assumes that IE Bank Corp. has adequate financial resources to sustain the Azure subscription required for deploying, testing, and monitoring the web application in various environments, including UAT and production stages.
+
+- **Dependability of Third-Party Libraries**:  
+  It is assumed that third-party libraries and packages utilized (like Flask, SQLAlchemy, and Azure Bicep) will continue to be supported and regularly updated. Significant compatibility issues could impact both development and deployment schedules.
+
+### Constraints
+
+The design and development of the IE Bank account management system face several constraints:
+
+- **Technological Framework**:  
+  The front end must continue to utilize Vue.js for consistency, while Flask (Python) will be employed for the back end. This limits flexibility in adopting alternative technologies and necessitates developer proficiency in these tools. Additionally, while SQLite is designated for local development and testing, PostgreSQL is required for the production environment.
+
+- **Version Control and Deployment Protocols**:  
+  GitHub is mandated for version control, and all code must reside there. Moreover, GitHub Actions will be utilized for managing CI/CD pipelines, automating deployments to development and UAT environments, thus constraining the team to specific workflows.
+
+- **Infrastructure and Budget Limitations**:  
+  The deployment must leverage Azure resources, specifically a PostgreSQL Flexible server and App Service Plan with limited hardware specifications (e.g., 1 vCore, 2 GiB memory for the database). Budget constraints necessitate cost-effective infrastructure, which may influence performance and scalability, particularly in testing scenarios.
+
+- **Project Timeline**:  
+  The project is bound by a strict deadline of October 14th, 2024, creating a tight schedule for development, testing, and deployment, allowing little room for errors or delays.
+
+- **Compliance and Security Standards**:  
+  The application must adhere to banking regulations and data privacy laws, including GDPR. Security requirements for managing sensitive customer data are stringent, necessitating the incorporation of encryption and secure authentication throughout the system.
+
+- **Risks Related to Dependency**:  
+  Reliance on third-party libraries and services (such as Flask and Azure) introduces potential risks, especially if updates or compatibility issues arise. This reliance may limit the ability to innovate or adapt quickly without affecting the stability of the system.
 
 ---
 
-## 2. Assumptions and Constraints
+## System Overview
 
-### Assumptions:
-1. The app will be hosted on Azure, specifically using their App Services and PostgreSQL.
-2. The dev team will have access to Python 3.10+ and Flask for backend development.
-3. We assume that Azure’s cloud services will provide the scalability and reliability we need.
-4. Security protocols like HTTPS will always be enforced for data transmission.
-5. We’ll have CI/CD pipelines running through GitHub Actions.
+### Context of the System
 
-### Constraints:
-1. **Standards:** We’re following RESTful API principles and using Azure’s infrastructure for hosting.
-2. **Schedule:** We’re tied to the deadlines set by the university, so the final version needs to be ready by then.
-3. **Budget:** The total monthly cost for Azure services is $154.34, which includes PostgreSQL ($24.82), App Service Plan ($109.5), and Application Insights logs ($20).
-4. **Preferred Language:** Python for backend, specifically using Flask.
-5. **Tools:** Flask for development, Vue.js for the frontend, and GitHub Actions for CI/CD.
+The IE Bank Account Management System is built to enable effective management of bank accounts through a user-friendly web interface. The architecture consists of three primary components: the frontend (IE Bank Website), the backend (IE Bank API), and the database (IE Bank Database), all hosted on Azure.
 
----
+- **Frontend (IE Bank Website - Azure App Service)**:  
+  The frontend functions as the customer interface, delivering a cohesive experience for users to manage their bank accounts. It allows customers to perform tasks such as viewing account information, opening new accounts, and submitting updates via a user-friendly application developed with Vue.js. This component interacts with the backend through RESTful API calls, facilitating data exchange as required.
 
-## 3. General System Description
+- **Backend (IE Bank API - Azure App Service)**:  
+  Serving as the intermediary, the backend processes requests originating from the frontend. Whenever a user initiates an action (like creating an account or modifying information), the backend captures the corresponding HTTP request, processes the necessary data, and communicates with the database via the API. It manages business logic, data validation, and manipulation, ensuring that all operations are executed accurately and securely.
 
-### System Overview:
-Our system is made up of a few key parts:
-- **Frontend:** A Vue.js app that talks to the backend via API calls to display account data and handle interactions.
-- **Backend:** A Flask-based REST API that processes user requests, handles the business logic, and talks to the database.
-- **Database:** PostgreSQL hosted on Azure, which stores all our data.
+- **Database (IE Bank Database - Azure Database for PostgreSQL)**:  
+  The database functions as the information repository, storing all data pertinent to accounts, including user profiles, account specifics, and transaction histories. As users interact with the frontend, the backend makes updates to the database accordingly. The database schema is structured to promote efficient data retrieval and manipulation, enabling users to access their information promptly.
 
-### How they talk to each other:
-- The **frontend** communicates with the **backend** through RESTful API calls.
-- The **backend** interacts with **PostgreSQL** using SQLAlchemy to perform database operations.
-- GitHub Actions handles the CI/CD workflow, making sure everything gets deployed smoothly to Azure.
+The components interact following the Model-View-Controller (MVC) architectural pattern. The frontend (view) issues requests to the backend (controller), which then processes these requests and updates the database (model) as necessary. After the database has been modified, the controller sends updated responses back to the frontend, refreshing the view to display the most recent information. This synchronized interaction ensures a seamless and efficient experience for users of the IE Bank Account Management System.
 
 ---
 
-## 4. Infrastructure Architecture Design
+## Infrastructure Architecture Design
 
 Here’s a simple diagram to visualize the setup.
 ![image](https://github.com/user-attachments/assets/5c1fe538-a8ac-4944-904e-788f5ffd92a6)
 
-
-- **Azure App Service:** Hosts the Flask API, ensuring it can scale as traffic grows.
-- **Azure Database for PostgreSQL:** Stores all the important data like account details and transaction histories.
-- **CI/CD Pipeline:** We’re using GitHub Actions to automatically deploy new updates to the cloud.
-
 ---
+## Environment Design 
 
-## 5. Environments Design
+The proposed system will utilize multiple environments to support various development and testing phases: a local development environment, a cloud development environment, and a user acceptance testing (UAT) environment.
 
-### Local Development:
-This is where we test things out on our machines, using Flask's dev server and a local PostgreSQL instance.
+- **Local Development Environment**:  
+  This is where developers create and test features before merging them into the main codebase. It includes essential tools like Git for version control, Node.js for the frontend, and Python with Flask for the backend. Developers run instances of both the frontend and backend locally, using SQLite for quick database access. This setup allows for rapid feature development and isolated testing, ensuring changes don’t impact the overall application until ready for deployment.
 
-### Cloud Development:
-This environment is hosted on Azure for testing things in a cloud environment (basically, seeing how it performs when it’s not just on our local machines).
+- **Cloud Development Environment**:  
+  This environment supports continuous integration and testing. The application is deployed to Azure App Services, with a PostgreSQL database hosted on Azure. It automatically updates with every code push, enabling real-time testing and validation of features, ensuring that all components work together seamlessly before moving to UAT.
 
-### UAT (User Acceptance Testing):
-A separate environment on Azure where we simulate production and do final testing before release.
+- **UAT Environment**:  
+  This environment allows end users to validate that the application meets their needs. It mirrors the production setup, utilizing the same Azure App Services and PostgreSQL database. Deployments occur only after merging pull requests into the main branch, ensuring thorough testing and stability. User acceptance testing is crucial for gathering feedback and ensuring alignment with business requirements.
+
+Both the cloud development and UAT environments automate application deployment through GitHub Actions, streamlining workflows that encompass building the application and running tests at each stage. This automation helps maintain efficiency and quality control throughout the software development lifecycle.
 
 ---
 
 ## 6. Release Strategy
 
 1. **Local Testing:** First, we push changes to our local environment for quick testing.
-2. **Cloud Development Testing:** Then, we deploy to Azure for more thorough testing.
-3. **Production:** Once everything is good in the UAT, the final version goes live via our GitHub Actions pipeline.
+2. **Cloud Development Testing:** Then, we deploy to an Azure development environment.
+3. **UAT** We deploy our final version to the UAT environment.
 
 ---
 
-## 7. Functional Requirements
-
 1. **Create Account**  
-   Users can sign up for a new bank account by entering their full name, country, and preferred currency. The system checks that the details are valid and creates the account, displaying a confirmation message. Errors will show up if any info is incorrect.
+   Users can create a new bank account by entering their name, currency, and country. All fields must be validated for correctness.
 
-2. **Delete Account**  
-   Users can delete their account by selecting the "delete" option. The system confirms the deletion, removes the account from the database, and shows a success message.
+2. **Retrieve All Accounts**  
+   The frontend retrieves and displays a list of all bank accounts with details like account number, status, and country via a GET request to `/accounts`.
 
-3. **Login**  
-   Users can log in by entering their username and password. The system checks that the credentials are correct and displays the user's home page. If something’s wrong, the user gets an error message.
+3. **Retrieve Account by ID**  
+   Users can view a specific account's details using a GET request to `/accounts/<id>`, returning account details or an error if not found.
 
-4. **Logout**  
-   Users can log out by pressing the logout button. The system terminates the session and redirects the user to the homepage.
+4. **Account Balance Inquiry**  
+   Users can check their account balance through a dedicated interface that fetches the balance from the database.
 
-5. **Change Username/Password**  
-   Users can update their username or password by entering their email and new details. The system checks the email and makes sure the new password is strong or username is available. A confirmation message shows up after changes.
+5. **Check Account Status**  
+   The current status (active/inactive) of user accounts is displayed prominently on the webpage.
 
-6. **Notifications**  
-   Users receive notifications for important actions like recent transactions or deposits via email. These alerts are triggered by specific events in the system.
+6. **Change Account Name**  
+   Users can update an account name using a PUT request to `/accounts/<id>`, ensuring the new name is not empty.
 
-7. **Two-Factor Authentication**  
-   For extra security, users need to enter a verification code when logging in or making transfers. The system validates the code and allows users to proceed.
+7. **Delete Account**  
+   Users can delete an account via a DELETE request to `/accounts/<id>`, with confirmation and returned details of the deleted account.
 
-8. **Deposit Money**  
-   Users can deposit money by entering the amount. The system makes sure the amount is valid, updates the balance, and sends a confirmation email.
+8. **Check Currency Support**  
+   Users can view supported currencies for each account type, retrieved from the database during account queries.
 
-9. **Transfer Money**  
-   Users can send money to other users by entering the recipient's details and transfer amount. The system ensures the sender has enough balance and that the recipient exists. Both accounts are updated, and a confirmation message is sent.
+9. **Outputs for Frontend**  
+   Newly created or updated accounts appear immediately on the webpage for real-time feedback.
 
-10. **Withdraw Money**  
-    Users can withdraw funds by entering the amount. The system checks if the user has enough money, updates the balance, and sends a confirmation.
+10. **Outputs for Backend**  
+    GET requests respond with a JSON object listing all accounts and their details in a defined format.
 
-11. **Set Max Transaction Limit**  
-    Users can set a daily transaction limit by entering a maximum amount. The system ensures the limit is valid and applies it.
+11. **Outputs for Database**  
+    The database must accurately store account details, reflecting all CRUD operations.
 
-12. **View Transaction History**  
-    Users can see their past transactions, including dates and descriptions. The system displays the most recent transactions first.
+12. **Unit Testing on Backend**  
+    Backend functionality must be tested using pytest to ensure each function operates correctly.
 
-13. **Request Money**  
-    Users can request money from another user by selecting the amount and account. Once the recipient approves, the transaction is processed.
+13. **Functional Testing on Backend**  
+    API routes must be tested for correctness and expected results via frontend or testing tools.
 
-14. **Create a Savings Account**  
-    Users can open a savings account, separate from their main account. The new account will appear in their account list.
+14. **Automated Building and Testing for Backend**  
+    The backend should undergo automated testing with each build; failed tests halt deployment.
 
-15. **View Account Details**  
-    Users can view their account info, like balance and recent activity, by selecting their account.
+15. **Automated Building for Frontend**  
+    The frontend must be built and tested to ensure no errors exist before deployment.
 
-16. **Edit Account Details**  
-    Users can update their account details, like name or currency, by selecting "Edit." The system applies the changes and shows a confirmation.
+16. **Automated Provisioning of Resources in Azure**  
+    Necessary Azure resources must be provisioned automatically using Infrastructure as Code (IaC) upon deployment.
 
-17. **Export Transaction History**  
-    Users can download their transaction history as a PDF by selecting a date range. The system generates a downloadable file.
+17. **Automatic Deployment to Development Environment**  
+    The development environment is deployed automatically with each code push for continuous integration.
 
-18. **Set Up Automatic Payments**  
-    Users can schedule recurring payments for bills, like rent or utilities. The system processes the payments on the scheduled dates and sends notifications after each one.
+18. **Automatic Deployment to UAT Environment**  
+    The UAT environment is deployed when a pull request is made to merge into the main branch.
 
-19. **Lock/Unlock Card**  
-    Users can temporarily lock or unlock their bank card. The system updates the card status and sends a notification.
+19. **Branch Protection**  
+    The main branch implements protection rules, requiring pull requests for merges to enforce quality standards.
 
-20. **Session Timeout**  
-    After 30 minutes of inactivity, the system logs the user out and displays a session timeout message.
 
 ---
 
 ### Requirements Traceability Matrix (RTM)
 
-| Requirement ID | Description                         | Input                                | Validation                         | Processing                      | Output                                    | Engineering Algorithms/Business Rules                       |
-|----------------|-------------------------------------|--------------------------------------|------------------------------------|----------------------------------|------------------------------------------|------------------------------------------------------------|
-| FR1            | Create Account                      | Name, Country, Currency              | Ensure all fields are filled       | Error handling for invalid data | User account is created and confirmation | Ensure user is 18+ years, generate unique account number   |
-| FR2            | Delete Account                      | User selects "Delete"                | Validate account exists            | Remove account from database     | Confirmation of account deletion         | Deletion requires verification                            |
-| FR3            | Login                               | Username and Password                | Ensure credentials are valid       | Validate credentials             | User logs in or error message            | Hash passwords, lock account after 3 failed attempts       |
-| FR4            | Logout                              | Logout button pressed                | No validation required             | Terminate session                | User logged out, redirected to homepage  | Clear session data                                       |
-| FR5            | Change Username/Password            | Email, new username & password       | Ensure valid email, strong password| Error handling for weak inputs   | Confirmation message                     | Password min. 8 characters, username uniqueness            |
-| FR6            | Notifications                       | No input                             | No validation required             | Triggered by system events       | Email notification                       | Trigger based on user preferences                         |
-| FR7            | Two-Factor Authentication           | Verification code                    | Ensure code is valid               | Verify user’s code               | User proceeds after verification         | Codes expire after 30 seconds                             |
-| FR8            | Deposit Money                       | Deposit amount                       | Ensure amount > 0                  | Validate, update balance         | Confirmation email                       | Daily deposit limit of $5,000                             |
-| FR9            | Transfer Money                      | Amount, recipient details            | Ensure valid recipient, sufficient funds| Validate recipient, update balances | Confirmation message              | Max $5,000 per day per recipient, record in both accounts  |
-| FR10           | Withdraw Money                      | Withdrawal amount                    | Ensure sufficient balance          | Validate balance                 | Updated balance, confirmation email      | Alert for withdrawals over $5,000                         |
-| FR11           | Set Max Transaction Limit           | Limit amount                         | Ensure limit > 0                   | Validate and apply limit         | Limit set, confirmation message          | Restrict transactions exceeding limit                     |
-| FR12           | View Transaction History            | No input                             | No validation required             | Get history from database        | Display transaction history              | Fetch records based on account type, order by date         |
-| FR13           | Request Money                       | Amount, requesting user's details    | Ensure valid account               | Request money, notify recipient  | Recipient receives request               | Transaction completed upon recipient approval             |
-| FR14           | Create Savings Account              | Select option to create savings      | No validation required             | Create savings account           | New savings account displayed            | Savings account follows deposit/withdrawal rules          |
-| FR15           | View Account Details                | Select account                       | No validation required             | Fetch details from database      | Display account details                  | Ensure real-time data accuracy                            |
-| FR16           | Edit Account Details                | User inputs changes                  | Ensure fields are valid            | Update profile details           | Confirmation of changes                  | Verify user before updating                               |
-| FR17           | Export Transaction History          | Select account, date range           | Validate date range                | Generate PDF                     | Downloadable transaction history         | Compress data into a PDF                                  |
-| FR18           | Set Up Automatic Payments           | Account, recipient details, schedule | Ensure valid recipient and schedule| Schedule payments                | Payments processed, notification sent    | Scheduler sets recurring transactions                     |
-| FR19           | Lock/Unlock Card                    | Select card                          | No validation required             | Lock/unlock card in system       | Card locked/unlocked, notification sent  | Stop transactions immediately                             |
-| FR20           | Session Timeout                     | No input                             | No validation required             | End session after 30 min         | Timeout message, user logged out         | Session timeout after inactivity                          |
+
+---| Requirement ID | Requirement Description                                            | Input/Output        | Endpoint                    | Method      |
+|----------------|------------------------------------------------------------------|----------------------|-----------------------------|-------------|
+| FR-1           | Users can create a new bank account with name, currency, country | Input                | `/accounts`                 | POST        |
+| FR-2           | Retrieve and display a list of all bank accounts                 | Output               | `/accounts`                 | GET         |
+| FR-3           | View a specific account's details using its ID                   | Output               | `/accounts/<id>`            | GET         |
+| FR-4           | Check account balance                                             | Output               | `/accounts/<id>/balance`    | GET         |
+| FR-5           | Display the current status (active/inactive) of user accounts     | Output               | `/accounts`                 | GET         |
+| FR-6           | Users can update an account name                                  | Input                | `/accounts/<id>`            | PUT         |
+| FR-7           | Users can delete an account                                       | Output               | `/accounts/<id>`            | DELETE      |
+| FR-8           | View supported currencies for each account type                  | Output               | `/currencies`               | GET         |
+| FR-9           | Newly created or updated accounts appear immediately               | Output               | N/A                         | N/A         |
+| FR-10          | GET requests respond with JSON object listing all accounts       | Output               | `/accounts`                 | GET         |
+| FR-11          | The database accurately stores account details                    | Input/Output         | N/A                         | N/A         |
+| FR-12          | Backend functionality must be tested using pytest                 | Input/Output         | N/A                         | N/A         |
+| FR-13          | API routes must be tested for correctness                        | Input/Output         | N/A                         | N/A         |
+| FR-14          | Automated testing with each build must halt deployment on failure | Input/Output         | N/A                         | N/A         |
+| FR-15          | The frontend must be built and tested before deployment           | Input/Output         | N/A                         | N/A         |
+| FR-16          | Necessary Azure resources must be provisioned automatically        | Input/Output         | N/A                         | N/A         |
+| FR-17          | Development environment deployed automatically with each code push | Input/Output         | N/A                         | N/A         |
+| FR-18          | UAT environment deployed on pull request merge                     | Input/Output         | N/A                         | N/A         |
+| FR-19          | Main branch implements protection rules for quality standards     | Input/Output         | N/A                         | N/A         |
 
 
----
+# Non-functional Requirements
 
-## 8. Non-Functional Requirements
+## Security
 
-### Security
+1. **HTTPS Enforcement**  
+   All communications must use HTTPS, with Azure App Service enforcing SSL for secure data transmission.
 
-#### Authentication
-- **Description**: The system must implement an authentication mechanism to prevent unauthorized access to any environment.
-- **Details**: Authentication of coders using Azure Active Directory, managing access permissions with Role-Based Access Control (RBAC) to control who can modify critical resources.
+2. **User Authentication and Authorization**  
+   Integration with Azure Active Directory (Azure AD) is required for managing user authentication and role-based access control.
 
-#### Data Encryption
-- **Description**: All sensitive user data, including personal details and account information, must be encrypted.
-- **Details**: Encrypt data in the SQLite database for testing, ensure secure communication between the backend and frontend via HTTPS.
+3. **Secure Storage of Sensitive Information**  
+   Sensitive data like connection strings and API keys must be securely stored using Azure Environment Variables.
 
-#### Logging and Monitoring
-- **Description**: The system must monitor and log activities to detect unauthorized access or breaches.
-- **Details**: Basic logging for testing; using Azure’s Application Insights and logs for breach detection.
+4. **Application Security Features**  
+   Azure App Service must have security features enabled, including a Web Application Firewall (WAF).
 
-#### Firewalls
-- **Description**: Firewalls must block unauthorized users from accessing critical backend and database data.
-- **Details**: Use Azure Firewall and restrict API access to specific IP addresses.
+5. **IP Address Whitelisting**  
+   Access to Azure Database for PostgreSQL must be restricted to specified IP addresses through firewall rules.
 
-#### Secure Remote Access (VPN)
-- **Description**: Use Virtual Private Networks (VPNs) to provide secure remote access for employees.
-- **Details**: VPNs encrypt internet traffic, protecting sensitive data transmitted over public networks.
+## Availability and Reliability
 
-### Availability and Reliability
+1. **Uptime Commitment**  
+   Ensure a minimum uptime of 99.9% monthly in accordance with Azure SLAs.
 
-#### System Availability
-- **Description**: The system must be available 24/7.
-- **Details**: Maintenance must happen outside business hours and peak times. Use Azure App Service and Azure PostgreSQL to ensure 100% uptime.
+2. **Scheduled Maintenance Windows**  
+   Maintenance occurs during off-peak hours (12 AM - 4 AM local time), with users notified 48 hours in advance.
 
-#### Recovery from Crashes
-- **Description**: The system must recover within 3 minutes after a crash.
-- **Details**: Utilize Azure Availability Zones for redundancy and automatic failover for Azure PostgreSQL.
+3. **Automatic Failover Mechanism**  
+   Implement a mechanism for automatic failover to a secondary database instance upon primary failure.
 
-#### Scheduled Downtime
-- **Description**: Maintenance should not exceed 5 hours per month and must occur after peak times (1 AM-6 AM).
-- **Details**: Notify users 72 hours in advance of scheduled downtime.
+4. **Regular Backups and Data Recovery**  
+   Daily backups of application data must be performed for integrity and quick recovery in case of data loss.
 
-#### System Monitoring and Alerts
-- **Description**: Real-time system monitoring must detect issues instantly.
-- **Details**: Use Azure Application Insights with alerts for immediate problem detection.
+5. **Monitoring and Incident Response**  
+   A comprehensive monitoring system must track performance metrics, with an incident response plan in place.
 
-#### Backup System
-- **Description**: Backups must ensure no critical data loss.
-- **Details**: Enable Point-in-Time Recovery (PITR) for PostgreSQL and Auto-Scaling for Azure App Service.
+## Recoverability
 
-### Recoverability
+1. **Disaster Recovery Plan**  
+   Develop and document a plan for restoring application services after a catastrophic event, including roles and responsibilities.
 
-#### Point-in-Time Recovery (PITR) for Database
-- **Description**: The system must recover the database to any point in the past week in case of a crash.
-- **Details**: Enable PITR for PostgreSQL with automated backups.
+2. **Regular Backup Schedule**  
+   Implement a schedule for daily full backups and hourly incremental backups, stored securely in multiple locations.
 
-#### Automated Backups
-- **Description**: Daily automated backups must be stored securely.
-- **Details**: Backups must be available for use during failures.
+3. **Testing of Recovery Procedures**  
+   Test recovery procedures twice a year through simulated disaster recovery exercises.
 
-#### Regular Recovery Testing
-- **Description**: Regular testing should be done to ensure recovery measures work as expected.
-- **Details**: Weekly recovery testing will simulate failures to ensure recovery goals are met.
+4. **Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO)**  
+   Define RTO (≤ 4 hours) and RPO (≤ 1 hour) for critical components.
 
-#### Crash Alerts
-- **Description**: The system must send immediate crash alerts for prompt attention.
-- **Details**: Use Azure Monitor or Application Insights for real-time notifications.
+5. **Automated Recovery Processes**  
+   Incorporate automation for restoring services and data post-failure.
 
-#### Data Integrity Verification
-- **Description**: After recovery, the system must ensure data integrity to prevent corruption.
-- **Details**: Perform automated integrity checks post-recovery to confirm database consistency.
+## Business Continuity
 
-### Business Continuity
+1. **Business Impact Analysis (BIA)**  
+   Conduct an annual BIA to assess the impact of disruptions on critical functions and prioritize recovery strategies.
 
-#### Constant Availability of Services
-- **Description**: Essential services (e.g., login, account management) must remain available even during a disaster.
-- **Details**: Use Azure Availability Zones for 24/7 access to critical services.
+2. **Continuity Training and Awareness Programs**  
+   Provide annual training for employees on business continuity procedures, including disaster simulations.
 
-#### Disaster Recovery Plan
-- **Description**: The system must have a disaster recovery plan to switch to backup servers in case of failure.
-- **Details**: Use Azure Availability Zones to ensure continued service during region failures.
+3. **Alternative Communication Channels**  
+   Establish backup communication channels for internal and external communications during disasters.
 
-#### Protection of Data During Disaster
-- **Description**: The system must protect important data during and after disasters.
-- **Details**: Use Azure Geo-Redundant Storage for automatic data replication across regions.
+4. **Emergency Response Plan**  
+   Develop a detailed emergency response plan covering various disaster scenarios, including contact information and service continuity.
 
-#### Notifications During Disaster
-- **Description**: Stakeholders and users must receive notifications during system crashes.
-- **Details**: Automated emails will update everyone on the system status.
+5. **Regular Review and Testing of Business Continuity Plans**  
+   Conduct semi-annual reviews and tests of business continuity plans to assess effectiveness and make necessary improvements.
 
-#### Regular Testing
-- **Description**: Regular system testing is necessary to detect vulnerabilities.
-- **Details**: Use Azure Security Center for diagnostics and performance checks.
+## Cost Management
 
-### Cost Management
+1. **Budget Planning and Forecasting**  
+   Establish a budget planning process for cloud resources, reviewed quarterly for adjustments based on actual usage.
 
-#### Cloud Cost Monitoring and Alerts
-- **Description**: Real-time cost monitoring tools must track cloud resource usage and send budget alerts.
-- **Details**: Use Azure Cost Management for real-time tracking and alerts.
+2. **Cost Monitoring and Reporting**  
+   Implement real-time cost monitoring with Azure Cost Management tools, generating monthly reports on resource consumption.
 
-#### Deallocation of Unused/Inactive Resources
-- **Description**: Automatically deallocate unused resources to prevent unnecessary costs.
-- **Details**: Use Azure Automation or AWS Auto-Scaling to manage resource allocation dynamically.
+3. **Resource Optimization**  
+   Adopt practices for optimizing resource usage, including alerts for usage and regular reviews.
 
-#### Using Free Plans
-- **Description**: Leverage free cloud provider plans when possible to reduce costs.
-- **Details**: Use Azure Free Services for non-critical tasks.
+4. **Cost Allocation and Chargeback Model**  
+   Establish a clear model for attributing cloud costs to specific projects or teams, promoting accountability.
 
-#### Monthly Spending Reports
-- **Description**: Generate monthly reports to identify unnecessary spending.
-- **Details**: Use Azure Cost Management to produce detailed spending reports.
+5. **Cloud Cost Management Policies**  
+   Develop policies for resource provisioning and usage to ensure alignment with business objectives.
 
-#### Scaling Resources During Peak Times
-- **Description**: The system must scale resources dynamically based on demand.
-- **Details**: Use Azure Autoscaling to allocate and deallocate resources as needed.
+## System Maintenance and Support
 
-### System Maintenance and Support
+1. **Automated Monitoring and Alerts**  
+   Implement monitoring tools to track application performance, with alerts for critical issues.
 
-#### Regular Updates
-- **Description**: Keep the system up-to-date with the latest technologies to enhance security and performance.
-- **Details**: Use Azure's automatic patching for regular updates.
+2. **Comprehensive Logging and Analytics**  
+   Utilize Azure Log Analytics to collect and analyze logs for system behavior insights.
 
-#### Customer Feedback Loop
-- **Description**: Implement a feedback loop to maintain customer satisfaction and improve system quality.
-- **Details**: Use feedback to implement requested features and improvements.
+3. **User Support and Issue Resolution**  
+   Establish a dedicated user support process with multiple channels for issue reporting.
 
-#### Monthly System Performance Reports
-- **Description**: Generate reports on system issues and vulnerabilities.
-- **Details**: Use Azure Monitor or AWS CloudWatch for performance data collection.
+4. **Regular System Updates and Maintenance Windows**  
+   Define a schedule for regular updates, communicated in advance to users.
 
-#### Using Version Control
-- **Description**: All software changes must be documented using version control.
-- **Details**: Use Git for version control to track changes and fix errors efficiently.
-
-#### Database Maintenance
-- **Description**: Regular database maintenance ensures optimal performance.
-- **Details**: Use Azure SQL Database Advisor for automated database maintenance and performance improvement.
+5. **Documentation and Knowledge Base**  
+   Maintain up-to-date documentation for troubleshooting and common issues, accessible to the support team and users.
 
 ---
 
-## 9. Software Modeling
+## Software Modeling
 
-### Use Case 1: Create a User Account
+### Use Case and Sequential Model
 
-**Summary:**  
-To enable users to access the system's features, they must first create an account.
+#### Use Case 1: Create Account
 
-**Basic Flow:**
-1. The user clicks on ‘Manage Accounts’ on the home page.
-2. The system navigates the user to the Account Management page.
-3. The user selects the option to ‘Create Account’.
-4. The system prompts for the user's Name, Currency, and Country.
-5. The user inputs their name, currency, and country information.
-6. The system verifies that all required fields are completed.
-7. The system generates a unique account number/ID for the user.
-8. The system presents the user with their Account Name, Number, Balance, Currency, Country, Status, and available Actions (Edit/Delete), along with a confirmation message stating, “Account Created Successfully!”
+**Sequential Model**:
+1. User selects "Create Account" option.
+2. User enters required information (Name, Country, Currency).
+3. User submits the form.
+4. System validates the input.
+   - If validation fails:
+     - Display error message.
+     - Prompt user to correct the information.
+   - If validation succeeds:
+     - System generates a new account.
+     - Store account details in the database.
+5. System sends confirmation to the user with account details.
 
-**Alternative Flows:**  
-- In Step 4: If any fields are left blank, a message stating “please fill in this field” will appear, prompting the user to complete the required fields before proceeding.
+---
 
-**Extension Points:**  
-None
+#### Use Case 2: Edit Account
 
-**Preconditions:**  
-The user must have access to the internet.
+**Sequential Model**:
+1. User selects the "Edit" button for the desired account.
+2. System presents editable fields for Account Name and Country.
+3. User makes necessary changes.
+4. User submits the changes.
+5. System validates the new information.
+   - If validation fails:
+     - Display error message.
+     - Prompt user to correct the information.
+   - If validation succeeds:
+     - Update account details in the database.
+6. System confirms the update to the user.
 
-**Postconditions:**  
-The user will have the ability to edit or delete their account details as needed.
+---
 
-### Use Case 2: Update User Account Name
+#### Use Case 3: Delete Account
 
-**Summary:**  
-A user is able to change their account Name.
+**Sequential Model**:
+1. User clicks the "Delete Account" button.
+2. System prompts the user for confirmation.
+3. User confirms the deletion.
+4. System removes the account from the database.
+5. System notifies the user that the account has been successfully deleted.
 
-**Basic Flow:**
-1. The user goes to the home page.
-2. The user clicks on ‘Manage Accounts’.
-3. The system takes the user to the Account Management page.
-4. The user finds their account details and selects ‘Edit’ under Actions.
-5. The system prompts the user to enter the new ‘Name’.
-6. The user types in their desired Name changes.
-7. The system verifies that the input field is not left blank.
-8. The system shows the user’s account details with the updated name and a confirmation message stating, “Account Updated Successfully”.
-
-**Alternative Flows:**  
-- In Step 6: If the user tries to update the account name but leaves the field empty, a message saying “please fill in this field” will appear, and the process will return to Step 7.
-
-**Preconditions:**  
-The user must have already created an account.
-
-**Postconditions:**  
-The user’s account information is saved with the most recent updates.
-
-### Use Case 3: Delete User Account
-
-**Summary:**  
-A user is able to remove their existing account.
-
-**Basic Flow:**
-1. The user goes to the home page.
-2. The user clicks on ‘Manage Accounts’.
-3. The system redirects the user to the Account Management page.
-4. The user locates their account details and selects ‘Delete’ under Actions.
-5. The system proceeds to delete the account, removes it from view, and displays a message stating, “Account Deleted Successfully!”.
-
-**Alternative Flows:**  
-- None
-
-**Preconditions:**  
-The user must have previously created an account.
-
-**Postconditions:**  
-The user’s account is permanently removed from the system.
 
 ---
 
@@ -400,40 +385,105 @@ For now, this is the what we have. (The accounts table). As the project progress
 
 ---
 
-### Software Quality Assurance (SQA) Requirements
+### Test Plan
 
-#### Test Plan
+#### Testing Approach
+Our testing approach for the IE Bank Account Management System consists of multiple layers designed to ensure thorough validation of the application’s functionality, performance, and integrity.
 
-**Testing Approach and Types of Tests:**
+- **Unit Testing:** Individual components of the system, particularly the `Account` model, are tested in isolation using **pytest**. This approach ensures that each part of the codebase functions as expected before they are integrated.
 
-We’ve got a solid plan to ensure our web app runs smoothly with no major hiccups. Here’s how we’ll test everything, covering the backend, frontend, integration, and deployment:
+- **Functional Testing:** Automated tests are implemented to verify the correct operation of API endpoints. These tests cover core functionalities such as creating, updating, retrieving, and deleting accounts.
 
-1. **Unit Testing (Backend):**  
-   - **Goal:** Check that each code unit (like API endpoints) works well on its own.  
-   - **Example:** Testing methods for user management, such as creating and deleting accounts.  
-   - **Tools:** Using Pytest to test Flask API endpoints.
+- **Integration Testing:** This phase focuses on the interactions between different system components, such as the connection between the API and the underlying database, ensuring that they work seamlessly together.
 
-2. **Functional Testing (Backend):**  
-   - **Goal:** Ensure the whole backend process works from start to finish.  
-   - **Example:** Inputting user data during account creation and confirming it’s saved in the database.  
-   - **Tools:** Using Postman for API endpoint testing.
+- **User Acceptance Testing (UAT):** Real users will test the application in a simulated production environment to validate usability and functionality, ensuring that the system meets their needs and expectations.
 
-3. **Integration Testing (Frontend and Backend):**  
-   - **Goal:** Make sure the frontend (Vue.js) and backend (Flask API) communicate correctly.  
-   - **Example:** Testing user actions like creating, editing, and deleting accounts through the UI.  
-   - **How:** 
-     - Monitor API requests with Postman and browser tools.
-     - Check that the backend responses (success/error messages) show up correctly on the frontend.
+**Major Testing Activities:**
+- Developing and maintaining comprehensive automated test suites.
+- Continuous integration testing triggered with each code push.
+- Conducting regular manual testing sessions to capture edge cases.
+- Performing periodic security and performance tests to ensure robustness.
 
-4. **Deployment Testing (Development Environment):**  
-   - **Goal:** Verify that the app can be deployed without issues.  
-   - **How:** Each section (frontend, backend, infrastructure) is deployed and tested, fixing any errors until everything runs smoothly.  
-   - **Tools:** GitHub Actions for automating deployments.
+**Testing Tools:**
+- **pytest** for unit and functional testing.
+- **GitHub Actions** for continuous integration and automation of test execution.
+- **Bruno** for API testing and documentation.
 
-5. **User Acceptance Testing (UAT):**  
-   - **Goal:** Simulate real-world deployment to ensure the system meets business needs and gather feedback from stakeholders.  
-   - **How:** Deploy and test all sections in the UAT environment, fixing any issues for a seamless rollout.  
-   - **Tools:** GitHub Actions to automate deployments to the UAT environment.
+#### Tests to be Performed
+Our test suite encompasses several categories of tests:
+
+##### Functional Tests
+
+```python
+from iebank_api import app
+import pytest
+
+def test_get_accounts(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts' page is requested (GET)
+    THEN check the response is valid
+    """
+    response = testing_client.get('/accounts')
+    assert response.status_code == 200
+
+def test_dummy_wrong_path():
+    """
+    GIVEN a Flask application
+    WHEN the '/wrong_path' page is requested (GET)
+    THEN check the response is valid
+    """
+    with app.test_client() as client:
+        response = client.get('/wrong_path')
+        assert response.status_code == 404
+
+def test_create_account(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts' page is posted to (POST)
+    THEN check the response is valid
+    """
+    response = testing_client.post('/accounts', json={'name': 'John Doe', 'currency': '€', 'country': 'Spain'})
+    assert response.status_code == 200
+
+def test_delete_account(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts/<id>' page is requested (DELETE)
+    THEN check the response is valid
+    """
+    response = testing_client.delete('/accounts/1')
+    assert response.status_code == 200
+
+def test_update_account(testing_client):
+    """
+    GIVEN a Flask application
+    WHEN the '/accounts/<id>' page is updated (PUT)
+    THEN check the response is valid
+    """
+    response = testing_client.put('/accounts/1', json={'name': 'Jane Doe', 'currency': '£'})
+    assert response.status_code == 200
+
+#####Unit Tests
+
+```python
+from iebank_api.models import Account
+import pytest
+
+def test_create_account():
+    """
+    GIVEN a Account model
+    WHEN a new Account is created
+    THEN check the name, account_number, balance, currency, status, and country fields are defined correctly
+    """
+    account = Account('John Doe', '€', country='ESP')
+    assert account.name == 'John Doe'
+    assert account.currency == '€'
+    assert account.account_number is not None
+    assert account.balance == 0.0
+    assert account.status == 'Active'
+    assert account.country == 'ESP'
+
 
 Links to each of the tests and Results:
 

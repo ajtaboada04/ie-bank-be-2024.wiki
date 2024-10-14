@@ -391,11 +391,13 @@ The user’s account is permanently removed from the system.
 
 ### Entity Relationship Diagram
 
-*(Insert diagram here)*
+For now, this is the what we have. (The accounts table). As the project progresses, we will add more tables for users and transactions.
+
+![image](https://github.com/user-attachments/assets/9a4da102-ff65-4af7-9795-e2285adfc36e)
 
 ### Data Flow Diagram
 
-*(Insert diagram here)*
+![image](https://github.com/user-attachments/assets/185c702b-e1f2-441a-98b9-0acee9ba0580)
 
 ---
 
@@ -434,3 +436,14 @@ We’ve got a solid plan to ensure our web app runs smoothly with no major hiccu
    - **How:** Deploy and test all sections in the UAT environment, fixing any issues for a seamless rollout.  
    - **Tools:** GitHub Actions to automate deployments to the UAT environment.
 
+Links to each of the tests and Results:
+
+Unit Testing: https://github.com/ajtaboada04/ie-bank-be-2024/blob/main/tests/unit/test_model.py
+Functional Testing: https://github.com/ajtaboada04/ie-bank-be-2024/tree/main/tests/functional
+Deployment Testing:
+* Infrastructure: https://github.com/ajtaboada04/ie-bank-infra-2024/actions
+* Backend: https://github.com/ajtaboada04/ie-bank-be-2024/actions
+* Frontend: https://github.com/ajtaboada04/ie-bank-fe-2024/actions
+UAT Environment:
+Backend: https://ataboada-be-uat.azurewebsites.net/
+Frontend: http://ataboada-fe-uat.azurewebsites.net/

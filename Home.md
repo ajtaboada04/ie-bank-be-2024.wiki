@@ -450,3 +450,5 @@ Deployment Testing:
 UAT Environment:
 * Backend: https://ataboada-be-uat.azurewebsites.net/
 * Frontend: http://ataboada-fe-uat.azurewebsites.net/
+
+![image](https://github.com/user-attachments/assets/e8604112-c8e2-42fa-bf5a-645a8d091e3d)

@@ -176,19 +176,167 @@ A separate environment on Azure where we simulate production and do final testin
 
 ## 8. Non-Functional Requirements
 
-### Security:
-1. Data encryption (both in transit and at rest) is a must.
-2. Admin access will be protected by multi-factor authentication (MFA).
-3. HTTPS will be required for all API endpoints.
-4. Regular vulnerability scans and security audits.
-5. Role-based access control will be enforced.
+### Security
 
-### Availability & Reliability:
-1. 99.9% uptime is the goal.
-2. Maintenance will be scheduled during the lowest traffic times.
-3. The system needs to handle a high volume of users without lag.
-4. Database failover mechanisms will be in place to ensure data integrity.
-5. The system will auto-scale when there’s a traffic spike.
+#### Authentication
+- **Description**: The system must implement an authentication mechanism to prevent unauthorized access to any environment.
+- **Details**: Authentication of coders using Azure Active Directory, managing access permissions with Role-Based Access Control (RBAC) to control who can modify critical resources.
+
+#### Data Encryption
+- **Description**: All sensitive user data, including personal details and account information, must be encrypted.
+- **Details**: Encrypt data in the SQLite database for testing, ensure secure communication between the backend and frontend via HTTPS.
+
+#### Logging and Monitoring
+- **Description**: The system must monitor and log activities to detect unauthorized access or breaches.
+- **Details**: Basic logging for testing; using Azure’s Application Insights and logs for breach detection.
+
+#### Firewalls
+- **Description**: Firewalls must block unauthorized users from accessing critical backend and database data.
+- **Details**: Use Azure Firewall and restrict API access to specific IP addresses.
+
+#### Secure Remote Access (VPN)
+- **Description**: Use Virtual Private Networks (VPNs) to provide secure remote access for employees.
+- **Details**: VPNs encrypt internet traffic, protecting sensitive data transmitted over public networks.
+
+### Availability and Reliability
+
+#### System Availability
+- **Description**: The system must be available 24/7.
+- **Details**: Maintenance must happen outside business hours and peak times. Use Azure App Service and Azure PostgreSQL to ensure 100% uptime.
+
+#### Recovery from Crashes
+- **Description**: The system must recover within 3 minutes after a crash.
+- **Details**: Utilize Azure Availability Zones for redundancy and automatic failover for Azure PostgreSQL.
+
+#### Scheduled Downtime
+- **Description**: Maintenance should not exceed 5 hours per month and must occur after peak times (1 AM-6 AM).
+- **Details**: Notify users 72 hours in advance of scheduled downtime.
+
+#### System Monitoring and Alerts
+- **Description**: Real-time system monitoring must detect issues instantly.
+- **Details**: Use Azure Application Insights with alerts for immediate problem detection.
+
+#### Backup System
+- **Description**: Backups must ensure no critical data loss.
+- **Details**: Enable Point-in-Time Recovery (PITR) for PostgreSQL and Auto-Scaling for Azure App Service.
+
+### Recoverability
+
+#### Point-in-Time Recovery (PITR) for Database
+- **Description**: The system must recover the database to any point in the past week in case of a crash.
+- **Details**: Enable PITR for PostgreSQL with automated backups.
+
+#### Automated Backups
+- **Description**: Daily automated backups must be stored securely.
+- **Details**: Backups must be available for use during failures.
+
+#### Regular Recovery Testing
+- **Description**: Regular testing should be done to ensure recovery measures work as expected.
+- **Details**: Weekly recovery testing will simulate failures to ensure recovery goals are met.
+
+#### Crash Alerts
+- **Description**: The system must send immediate crash alerts for prompt attention.
+- **Details**: Use Azure Monitor or Application Insights for real-time notifications.
+
+#### Data Integrity Verification
+- **Description**: After recovery, the system must ensure data integrity to prevent corruption.
+- **Details**: Perform automated integrity checks post-recovery to confirm database consistency.
+
+### Business Continuity
+
+#### Constant Availability of Services
+- **Description**: Essential services (e.g., login, account management) must remain available even during a disaster.
+- **Details**: Use Azure Availability Zones for 24/7 access to critical services.
+
+#### Disaster Recovery Plan
+- **Description**: The system must have a disaster recovery plan to switch to backup servers in case of failure.
+- **Details**: Use Azure Availability Zones to ensure continued service during region failures.
+
+#### Protection of Data During Disaster
+- **Description**: The system must protect important data during and after disasters.
+- **Details**: Use Azure Geo-Redundant Storage for automatic data replication across regions.
+
+#### Notifications During Disaster
+- **Description**: Stakeholders and users must receive notifications during system crashes.
+- **Details**: Automated emails will update everyone on the system status.
+
+#### Regular Testing
+- **Description**: Regular system testing is necessary to detect vulnerabilities.
+- **Details**: Use Azure Security Center for diagnostics and performance checks.
+
+### Cost Management
+
+#### Cloud Cost Monitoring and Alerts
+- **Description**: Real-time cost monitoring tools must track cloud resource usage and send budget alerts.
+- **Details**: Use Azure Cost Management for real-time tracking and alerts.
+
+#### Deallocation of Unused/Inactive Resources
+- **Description**: Automatically deallocate unused resources to prevent unnecessary costs.
+- **Details**: Use Azure Automation or AWS Auto-Scaling to manage resource allocation dynamically.
+
+#### Using Free Plans
+- **Description**: Leverage free cloud provider plans when possible to reduce costs.
+- **Details**: Use Azure Free Services for non-critical tasks.
+
+#### Monthly Spending Reports
+- **Description**: Generate monthly reports to identify unnecessary spending.
+- **Details**: Use Azure Cost Management to produce detailed spending reports.
+
+#### Scaling Resources During Peak Times
+- **Description**: The system must scale resources dynamically based on demand.
+- **Details**: Use Azure Autoscaling to allocate and deallocate resources as needed.
+
+### System Maintenance and Support
+
+#### Regular Updates
+- **Description**: Keep the system up-to-date with the latest technologies to enhance security and performance.
+- **Details**: Use Azure's automatic patching for regular updates.
+
+#### Customer Feedback Loop
+- **Description**: Implement a feedback loop to maintain customer satisfaction and improve system quality.
+- **Details**: Use feedback to implement requested features and improvements.
+
+#### Monthly System Performance Reports
+- **Description**: Generate reports on system issues and vulnerabilities.
+- **Details**: Use Azure Monitor or AWS CloudWatch for performance data collection.
+
+#### Using Version Control
+- **Description**: All software changes must be documented using version control.
+- **Details**: Use Git for version control to track changes and fix errors efficiently.
+
+#### Database Maintenance
+- **Description**: Regular database maintenance ensures optimal performance.
+- **Details**: Use Azure SQL Database Advisor for automated database maintenance and performance improvement.
 
 ---
+
+## 9. Software Modeling
+
+### Use Case 1: Create a User Account
+
+**Summary:**  
+To enable users to access the system's features, they must first create an account.
+
+**Basic Flow:**
+1. The user clicks on ‘Manage Accounts’ on the home page.
+2. The system navigates the user to the Account Management page.
+3. The user selects the option to ‘Create Account’.
+4. The system prompts for the user's Name, Currency, and Country.
+5. The user inputs their name, currency, and country information.
+6. The system verifies that all required fields are completed.
+7. The system generates a unique account number/ID for the user.
+8. The system presents the user with their Account Name, Number, Balance, Currency, Country, Status, and available Actions (Edit/Delete), along with a confirmation message stating, “Account Created Successfully!”
+
+**Alternative Flows:**  
+- In Step 4: If any fields are left blank, a message stating “please fill in this field” will appear, prompting the user to complete the required fields before proceeding.
+
+**Extension Points:**  
+None
+
+**Preconditions:**  
+The user must have access to the internet.
+
+**Postconditions:**  
+The user will have the ability to edit or delete their account details as needed.
+
 

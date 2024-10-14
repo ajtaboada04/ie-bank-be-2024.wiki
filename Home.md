@@ -38,9 +38,6 @@ We want to provide a solid backend that supports typical banking functions like 
 
 ## 3. General System Description
 
-![image](https://github.com/user-attachments/assets/fa11e39f-726d-4260-ae7c-ba76f74860d8)
-
-
 ### System Overview:
 Our system is made up of a few key parts:
 - **Frontend:** A Vue.js app that talks to the backend via API calls to display account data and handle interactions.
@@ -56,7 +53,9 @@ Our system is made up of a few key parts:
 
 ## 4. Infrastructure Architecture Design
 
-Here’s a simple diagram to visualize the setup (include diagram).
+Here’s a simple diagram to visualize the setup.
+![image](https://github.com/user-attachments/assets/5c1fe538-a8ac-4944-904e-788f5ffd92a6)
+
 
 - **Azure App Service:** Hosts the Flask API, ensuring it can scale as traffic grows.
 - **Azure Database for PostgreSQL:** Stores all the important data like account details and transaction histories.

@@ -393,7 +393,7 @@ The user’s account is permanently removed from the system.
 
 For now, this is the what we have. (The accounts table). As the project progresses, we will add more tables for users and transactions.
 
-![image](https://github.com/user-attachments/assets/96659bc2-bee7-44f1-805b-aea87f26a577)
+![image](https://github.com/user-attachments/assets/ea09c6ff-c816-4da1-a72f-805049cdcac5)
 
 ### Data Flow Diagram
 

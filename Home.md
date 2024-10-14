@@ -381,7 +381,8 @@ For now, this is the what we have. (The accounts table). As the project progress
 
 ### Data Flow Diagram
 
-![image](https://github.com/user-attachments/assets/185c702b-e1f2-441a-98b9-0acee9ba0580)
+![image](https://github.com/user-attachments/assets/4c04b26b-1177-417a-bb82-d7826852b5a1)
+
 
 ---
 

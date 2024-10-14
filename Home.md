@@ -38,6 +38,9 @@ We want to provide a solid backend that supports typical banking functions like 
 
 ## 3. General System Description
 
+![image](https://github.com/user-attachments/assets/fa11e39f-726d-4260-ae7c-ba76f74860d8)
+
+
 ### System Overview:
 Our system is made up of a few key parts:
 - **Frontend:** A Vue.js app that talks to the backend via API calls to display account data and handle interactions.
@@ -339,4 +342,95 @@ The user must have access to the internet.
 **Postconditions:**  
 The user will have the ability to edit or delete their account details as needed.
 
+### Use Case 2: Update User Account Name
+
+**Summary:**  
+A user is able to change their account Name.
+
+**Basic Flow:**
+1. The user goes to the home page.
+2. The user clicks on ‘Manage Accounts’.
+3. The system takes the user to the Account Management page.
+4. The user finds their account details and selects ‘Edit’ under Actions.
+5. The system prompts the user to enter the new ‘Name’.
+6. The user types in their desired Name changes.
+7. The system verifies that the input field is not left blank.
+8. The system shows the user’s account details with the updated name and a confirmation message stating, “Account Updated Successfully”.
+
+**Alternative Flows:**  
+- In Step 6: If the user tries to update the account name but leaves the field empty, a message saying “please fill in this field” will appear, and the process will return to Step 7.
+
+**Preconditions:**  
+The user must have already created an account.
+
+**Postconditions:**  
+The user’s account information is saved with the most recent updates.
+
+### Use Case 3: Delete User Account
+
+**Summary:**  
+A user is able to remove their existing account.
+
+**Basic Flow:**
+1. The user goes to the home page.
+2. The user clicks on ‘Manage Accounts’.
+3. The system redirects the user to the Account Management page.
+4. The user locates their account details and selects ‘Delete’ under Actions.
+5. The system proceeds to delete the account, removes it from view, and displays a message stating, “Account Deleted Successfully!”.
+
+**Alternative Flows:**  
+- None
+
+**Preconditions:**  
+The user must have previously created an account.
+
+**Postconditions:**  
+The user’s account is permanently removed from the system.
+
+---
+
+### Entity Relationship Diagram
+
+*(Insert diagram here)*
+
+### Data Flow Diagram
+
+*(Insert diagram here)*
+
+---
+
+### Software Quality Assurance (SQA) Requirements
+
+#### Test Plan
+
+**Testing Approach and Types of Tests:**
+
+We’ve got a solid plan to ensure our web app runs smoothly with no major hiccups. Here’s how we’ll test everything, covering the backend, frontend, integration, and deployment:
+
+1. **Unit Testing (Backend):**  
+   - **Goal:** Check that each code unit (like API endpoints) works well on its own.  
+   - **Example:** Testing methods for user management, such as creating and deleting accounts.  
+   - **Tools:** Using Pytest to test Flask API endpoints.
+
+2. **Functional Testing (Backend):**  
+   - **Goal:** Ensure the whole backend process works from start to finish.  
+   - **Example:** Inputting user data during account creation and confirming it’s saved in the database.  
+   - **Tools:** Using Postman for API endpoint testing.
+
+3. **Integration Testing (Frontend and Backend):**  
+   - **Goal:** Make sure the frontend (Vue.js) and backend (Flask API) communicate correctly.  
+   - **Example:** Testing user actions like creating, editing, and deleting accounts through the UI.  
+   - **How:** 
+     - Monitor API requests with Postman and browser tools.
+     - Check that the backend responses (success/error messages) show up correctly on the frontend.
+
+4. **Deployment Testing (Development Environment):**  
+   - **Goal:** Verify that the app can be deployed without issues.  
+   - **How:** Each section (frontend, backend, infrastructure) is deployed and tested, fixing any errors until everything runs smoothly.  
+   - **Tools:** GitHub Actions for automating deployments.
+
+5. **User Acceptance Testing (UAT):**  
+   - **Goal:** Simulate real-world deployment to ensure the system meets business needs and gather feedback from stakeholders.  
+   - **How:** Deploy and test all sections in the UAT environment, fixing any issues for a seamless rollout.  
+   - **Tools:** GitHub Actions to automate deployments to the UAT environment.
 

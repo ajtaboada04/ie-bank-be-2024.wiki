@@ -413,6 +413,9 @@ Our testing approach for the IE Bank Account Management System consists of multi
 #### Tests to be Performed
 Our test suite encompasses several categories of tests:
 
+Here's the content formatted in Markdown:
+
+```markdown
 ##### Functional Tests
 
 ```python
@@ -464,10 +467,9 @@ def test_update_account(testing_client):
     """
     response = testing_client.put('/accounts/1', json={'name': 'Jane Doe', 'currency': '£'})
     assert response.status_code == 200
+```
 
-´´´
-
-#####Unit Tests
+##### Unit Tests
 
 ```python
 from iebank_api.models import Account
@@ -486,21 +488,23 @@ def test_create_account():
     assert account.balance == 0.0
     assert account.status == 'Active'
     assert account.country == 'ESP'
-´´´
+```
 
 Links to each of the tests and Results:
 
-Unit Testing: https://github.com/ajtaboada04/ie-bank-be-2024/blob/main/tests/unit/test_model.py
+**Unit Testing**: [Unit Test](https://github.com/ajtaboada04/ie-bank-be-2024/blob/main/tests/unit/test_model.py)
 
-Functional Testing: https://github.com/ajtaboada04/ie-bank-be-2024/tree/main/tests/functional
+**Functional Testing**: [Functional Tests](https://github.com/ajtaboada04/ie-bank-be-2024/tree/main/tests/functional)
 
-Deployment Testing:
-* Infrastructure: https://github.com/ajtaboada04/ie-bank-infra-2024/actions
-* Backend: https://github.com/ajtaboada04/ie-bank-be-2024/actions
-* Frontend: https://github.com/ajtaboada04/ie-bank-fe-2024/actions
+**Deployment Testing**:
+- **Infrastructure**: [Infrastructure Actions](https://github.com/ajtaboada04/ie-bank-infra-2024/actions)
+- **Backend**: [Backend Actions](https://github.com/ajtaboada04/ie-bank-be-2024/actions)
+- **Frontend**: [Frontend Actions](https://github.com/ajtaboada04/ie-bank-fe-2024/actions)
 
-UAT Environment:
-* Backend: https://ataboada-be-uat.azurewebsites.net/
-* Frontend: http://ataboada-fe-uat.azurewebsites.net/
+**UAT Environment**:
+- **Backend**: [Backend UAT](https://ataboada-be-uat.azurewebsites.net/)
+- **Frontend**: [Frontend UAT](http://ataboada-fe-uat.azurewebsites.net/)
 
 ![image](https://github.com/user-attachments/assets/e8604112-c8e2-42fa-bf5a-645a8d091e3d)
+``` 
+
